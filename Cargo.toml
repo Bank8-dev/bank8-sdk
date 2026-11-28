@@ -10,6 +10,9 @@ members = [
     "crates/ledger/contracts",
     "crates/payments/contracts",
     "crates/regulatory/contracts",
+    "crates/accounting/contracts",
+    "crates/lending/contracts",
+    "crates/branch/contracts",
 ]
 
 [workspace.package]
@@ -70,3 +73,6 @@ utoipa = { version = "5", features = ["chrono", "uuid", "decimal"] }
 bank8-ledger-contracts = { path = "crates/ledger/contracts" }
 bank8-payments-contracts = { path = "crates/payments/contracts" }
 bank8-regulatory-contracts = { path = "crates/regulatory/contracts" }
+bank8-accounting-contracts = { path = "crates/accounting/contracts" }
+bank8-lending-contracts = { path = "crates/lending/contracts" }
+bank8-branch-contracts = { path = "crates/branch/contracts" }

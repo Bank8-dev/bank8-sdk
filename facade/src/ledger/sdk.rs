@@ -342,44 +342,72 @@ pub struct CreateProductRequest {
 }
 
 /// Request body for `create_postings`.
+///
+/// Mirrors the ledger's `CreatePostingRequest` (`bank8-ledger/src/handlers/
+/// postings.rs`) field for field: `batch_id` is REQUIRED and the direction
+/// is carried per instruction by `instruction_type`, not by a batch-level
+/// `direction` or `async_run` flag. Sending the wrong shape is a `400`,
+/// so this type is the contract.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CreatePostingsRequest {
-    /// Posting instructions.
+    /// Caller-chosen batch identity (deterministic so a retry dedupes).
+    pub batch_id: String,
+    /// Idempotency key - a repeat returns the original batch.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idempotency_key: Option<String>,
+    /// Validate without writing.
+    #[serde(default)]
+    pub dry_run: bool,
+    /// The instructions in this batch.
     pub instructions: Vec<PostingInstruction>,
-    /// Whether to run asynchronously.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub async_run: Option<bool>,
 }
 
 /// A single posting instruction.
+///
+/// The ledger classifies a movement by `instruction_type` - `WITHDRAWAL`,
+/// `FEE_APPLICATION`, `TRANSFER_OUT`, `REVERSAL_DEBIT` and
+/// `ADJUSTMENT_DEBIT` debit the source; every other type credits it. There
+/// is no separate `direction` field on the wire.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PostingInstruction {
-    /// Account ID.
-    pub account_id: Uuid,
-    /// Amount (string to preserve precision).
+    /// Instruction type (`WITHDRAWAL`, `DEPOSIT`, `TRANSFER_OUT`, ...).
+    pub instruction_type: String,
+    /// Account the value leaves.
+    pub debit_account: Uuid,
+    /// Account the value arrives at.
+    pub credit_account: Uuid,
+    /// Amount as a decimal string (money is never a float).
     pub amount: String,
-    /// Denomination.
+    /// ISO 4217 code.
+    #[serde(default)]
     pub denomination: String,
-    /// Direction: `debit` or `credit`.
-    pub direction: String,
-    /// Description.
-    #[serde(skip_serializing_if = "Option::is_none")]
+    /// Value timestamp; the ledger defaults to now.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub value_timestamp: Option<DateTime<Utc>>,
+    /// Free-form description.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
 }
 
 /// Result of a posting batch.
+///
+/// The ledger's response carries both its internal `id` and the caller's
+/// `batch_id`, plus the status and instruction count. `created_at` is not
+/// part of the response body, so it is not modelled here - decoding a
+/// missing field would be a hard error.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PostingBatch {
-    /// Batch ID.
+    /// Posting id (the ledger's internal identifier).
     pub id: Uuid,
-    /// Status.
+    /// Caller-supplied batch identity, echoed back.
+    #[serde(default)]
+    pub batch_id: String,
+    /// `accepted` | `rejected` | `pending` | `processing` | `dry_run`.
     pub status: String,
-    /// Instruction count.
+    /// Number of instructions in the batch.
     pub instruction_count: i32,
-    /// Creation timestamp.
-    pub created_at: DateTime<Utc>,
     /// Completion timestamp (optional).
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub completed_at: Option<DateTime<Utc>>,
 }
 
@@ -454,21 +482,54 @@ mod tests {
     }
 
     #[test]
-    fn create_postings_request_serializes() {
+    fn create_postings_request_matches_the_ledger_wire_contract() {
         provider();
         let req = CreatePostingsRequest {
+            batch_id: "batch-1".into(),
+            idempotency_key: Some("idem-1".into()),
+            dry_run: false,
             instructions: vec![PostingInstruction {
-                account_id: Uuid::nil(),
+                instruction_type: "WITHDRAWAL".into(),
+                debit_account: Uuid::nil(),
+                credit_account: Uuid::nil(),
                 amount: "100.00".into(),
                 denomination: "USD".into(),
-                direction: "credit".into(),
+                value_timestamp: None,
                 description: Some("test".into()),
             }],
-            async_run: None,
         };
         let json = serde_json::to_value(&req).unwrap();
+        // The ledger requires batch_id and per-instruction accounts; a
+        // direction field or async_run flag would be rejected by serde as an
+        // unknown/missing field, so these assertions are the contract.
+        assert_eq!(json["batch_id"], "batch-1");
+        assert_eq!(json["instructions"][0]["instruction_type"], "WITHDRAWAL");
         assert_eq!(json["instructions"][0]["amount"], "100.00");
-        assert_eq!(json["instructions"][0]["direction"], "credit");
+        assert!(json["instructions"][0].get("debit_account").is_some());
+        assert!(json["instructions"][0].get("credit_account").is_some());
+        assert!(
+            json["instructions"][0].get("direction").is_none(),
+            "the ledger has no per-instruction direction field"
+        );
+        assert!(json.get("async_run").is_none());
+    }
+
+    #[test]
+    fn posting_batch_decodes_the_ledger_response() {
+        provider();
+        // Exactly the ledger's PostingResponse shape - notably without
+        // created_at, which the response does not carry.
+        let json = r#"{
+            "id":"00000000-0000-0000-0000-000000000001",
+            "batch_id":"batch-1",
+            "status":"accepted",
+            "instruction_count":2,
+            "completed_at":null
+        }"#;
+        let b: PostingBatch = serde_json::from_str(json).unwrap();
+        assert_eq!(b.status, "accepted");
+        assert_eq!(b.batch_id, "batch-1");
+        assert_eq!(b.instruction_count, 2);
     }
 
     #[test]

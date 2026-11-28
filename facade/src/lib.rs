@@ -31,6 +31,27 @@ pub mod regulatory {
     pub use bank8_regulatory_contracts as contracts;
 }
 
+/// Bank8:Accounting - SDK client + contracts (the book of account).
+pub mod accounting {
+    pub use bank8_accounting_contracts as contracts;
+    mod sdk;
+    pub use sdk::{AccountingClient, AccountingClientBuilder, AccountingError};
+}
+
+/// Bank8:Lending - SDK client + contracts (loan products and schedules).
+pub mod lending {
+    pub use bank8_lending_contracts as contracts;
+    mod sdk;
+    pub use sdk::{LendingClient, LendingClientBuilder, LendingError};
+}
+
+/// Bank8:Branch - SDK client + contracts (branch cash operations).
+pub mod branch {
+    pub use bank8_branch_contracts as contracts;
+    mod sdk;
+    pub use sdk::{BranchClient, BranchClientBuilder, BranchError};
+}
+
 /// Shared builder trait for all Sentin8 service clients.
 pub trait ClientBuilder: Sized {
     /// Set the service base URL (trailing slash is stripped).

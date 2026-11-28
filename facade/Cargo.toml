@@ -20,9 +20,13 @@ thiserror.workspace = true
 serde.workspace = true
 chrono.workspace = true
 uuid.workspace = true
+rust_decimal.workspace = true
 bank8-ledger-contracts.workspace = true
 bank8-payments-contracts.workspace = true
 bank8-regulatory-contracts.workspace = true
+bank8-accounting-contracts.workspace = true
+bank8-lending-contracts.workspace = true
+bank8-branch-contracts.workspace = true
 
 [dev-dependencies]
 # SDK contract tests spin a local mock OAuth/ledger server (sdk.rs #[cfg(test)]).
