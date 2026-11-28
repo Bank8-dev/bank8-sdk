@@ -267,7 +267,11 @@ mod tests {
         let d = chrono::NaiveDate::from_ymd_opt(2026, 11, 28).unwrap();
         assert_eq!(period_for(d), "2026-11");
         let d = chrono::NaiveDate::from_ymd_opt(2026, 1, 1).unwrap();
-        assert_eq!(period_for(d), "2026-01", "single-digit months stay zero-padded");
+        assert_eq!(
+            period_for(d),
+            "2026-01",
+            "single-digit months stay zero-padded"
+        );
     }
 
     #[test]

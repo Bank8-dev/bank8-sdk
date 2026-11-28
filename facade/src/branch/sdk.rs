@@ -24,7 +24,7 @@ use rust_decimal::Decimal;
 use uuid::Uuid;
 
 use crate::branch::contracts::{
-    CashierSession, CashMovementAck, Office, ShiftSummary, Teller, VaultTransfer,
+    CashMovementAck, CashierSession, Office, ShiftSummary, Teller, VaultTransfer,
 };
 use crate::{prepare_request, ClientBuilder};
 
@@ -106,10 +106,7 @@ impl BranchClient {
         format!("{}{}", self.base_url, path)
     }
 
-    async fn get<T: for<'de> serde::Deserialize<'de>>(
-        &self,
-        path: &str,
-    ) -> Result<T, BranchError> {
+    async fn get<T: for<'de> serde::Deserialize<'de>>(&self, path: &str) -> Result<T, BranchError> {
         let req = prepare_request(
             &self.http_client,
             reqwest::Method::GET,

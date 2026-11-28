@@ -159,7 +159,10 @@ impl AccountingClient {
     // ── Chart of accounts ─────────────────────────────────────────────
 
     /// `GET /v1/gl-accounts` - list the chart of accounts.
-    pub async fn list_gl_accounts(&self, active_only: bool) -> Result<Vec<GlAccount>, AccountingError> {
+    pub async fn list_gl_accounts(
+        &self,
+        active_only: bool,
+    ) -> Result<Vec<GlAccount>, AccountingError> {
         let path = if active_only {
             "/v1/gl-accounts?active_only=true"
         } else {
@@ -175,7 +178,8 @@ impl AccountingClient {
 
     /// `POST /v1/gl-accounts/{id}/deactivate` - retire an unused account.
     pub async fn deactivate_gl_account(&self, id: Uuid) -> Result<GlAccount, AccountingError> {
-        self.post(&format!("/v1/gl-accounts/{id}/deactivate"), &()).await
+        self.post(&format!("/v1/gl-accounts/{id}/deactivate"), &())
+            .await
     }
 
     // ── Mapping ───────────────────────────────────────────────────────
@@ -204,7 +208,8 @@ impl AccountingClient {
         &self,
         period: &str,
     ) -> Result<Vec<JournalEntry>, AccountingError> {
-        self.get(&format!("/v1/journal-entries?period={period}")).await
+        self.get(&format!("/v1/journal-entries?period={period}"))
+            .await
     }
 
     /// `GET /v1/journal-entries/{id}` - one projected entry with lines.
@@ -219,7 +224,8 @@ impl AccountingClient {
     /// A `409` surfaces as [`AccountingError::Status`] with status `409`:
     /// that is the service refusing to present an unbalanced book.
     pub async fn trial_balance(&self, period: &str) -> Result<TrialBalance, AccountingError> {
-        self.get(&format!("/v1/trial-balance?period={period}")).await
+        self.get(&format!("/v1/trial-balance?period={period}"))
+            .await
     }
 
     /// `GET /v1/statements/profit-loss?period=`.
@@ -244,7 +250,11 @@ impl AccountingClient {
     // ── FX + revaluation ──────────────────────────────────────────────
 
     /// `GET /v1/fx-rates?base=&quote=` - the effective-dated catalogue.
-    pub async fn list_fx_rates(&self, base: Option<&str>, quote: Option<&str>) -> Result<Vec<FxRate>, AccountingError> {
+    pub async fn list_fx_rates(
+        &self,
+        base: Option<&str>,
+        quote: Option<&str>,
+    ) -> Result<Vec<FxRate>, AccountingError> {
         let path = match (base, quote) {
             (Some(b), Some(q)) => format!("/v1/fx-rates?base={b}&quote={q}"),
             _ => "/v1/fx-rates".to_string(),

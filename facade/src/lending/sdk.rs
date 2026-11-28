@@ -294,7 +294,8 @@ impl LendingClient {
             "amount": amount.to_string(),
             "source_account_id": source_account_id,
         });
-        self.post(&format!("/v1/loans/{loan_id}/repay"), &body).await
+        self.post(&format!("/v1/loans/{loan_id}/repay"), &body)
+            .await
     }
 
     /// `POST /v1/loans/{id}/write-off` - recognise the loss and close.
