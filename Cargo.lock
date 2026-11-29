@@ -1005,6 +1005,33 @@ dependencies = [
 ]
 
 [[package]]
+name = "ciborium"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "42e69ffd6f0917f5c029256a24d0161db17cea3997d185db0d35926308770f0e"
+dependencies = [
+ "ciborium-io",
+ "ciborium-ll",
+ "serde",
+]
+
+[[package]]
+name = "ciborium-io"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "05afea1e0a06c9be33d539b876f1ce3692f4afea2cb41f740e7743225ed1c757"
+
+[[package]]
+name = "ciborium-ll"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "57663b653d948a338bfb3eeba9bb2fd5fcfaecb9e199e87e1eda4d9e8b240fd9"
+dependencies = [
+ "ciborium-io",
+ "half",
+]
+
+[[package]]
 name = "cipher"
 version = "0.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1186,6 +1213,12 @@ name = "crossbeam-utils"
 version = "0.8.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
+
+[[package]]
+name = "crunchy"
+version = "0.2.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
 
 [[package]]
 name = "crypto-bigint"
@@ -1981,6 +2014,17 @@ dependencies = [
  "tokio",
  "tokio-util",
  "tracing",
+]
+
+[[package]]
+name = "half"
+version = "2.7.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6ea2d84b969582b4b1864a92dc5d27cd2b77b622a8d79306834f1be5ba20d84b"
+dependencies = [
+ "cfg-if",
+ "crunchy",
+ "zerocopy",
 ]
 
 [[package]]
@@ -4188,14 +4232,15 @@ checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
 
 [[package]]
 name = "sentin8"
-version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+version = "1.0.1"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "sentin8-audit",
  "sentin8-auth-client",
  "sentin8-build-info",
  "sentin8-bus-client",
  "sentin8-bus-contracts",
+ "sentin8-cbor-mdoc",
  "sentin8-config",
  "sentin8-crypto",
  "sentin8-errors",
@@ -4208,7 +4253,7 @@ dependencies = [
  "sentin8-openapi",
  "sentin8-outbox",
  "sentin8-registration",
- "sentin8-rfw",
+ "sentin8-sdui",
  "sentin8-service-discovery",
  "sentin8-shell",
  "sentin8-shield",
@@ -4221,7 +4266,7 @@ dependencies = [
 [[package]]
 name = "sentin8-audit"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "async-trait",
  "chrono",
@@ -4240,7 +4285,7 @@ dependencies = [
 [[package]]
 name = "sentin8-auth-client"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -4266,12 +4311,12 @@ dependencies = [
 [[package]]
 name = "sentin8-build-info"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 
 [[package]]
 name = "sentin8-bus-client"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "chrono",
  "reqwest 0.12.28",
@@ -4290,7 +4335,7 @@ dependencies = [
 [[package]]
 name = "sentin8-bus-contracts"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "chrono",
  "serde",
@@ -4300,9 +4345,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "sentin8-cbor-mdoc"
+version = "1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
+dependencies = [
+ "base64 0.22.1",
+ "ciborium",
+ "p256",
+ "rand 0.8.8",
+ "sentin8-errors",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 1.0.69",
+]
+
+[[package]]
 name = "sentin8-config"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "dotenvy",
  "figment",
@@ -4317,7 +4378,7 @@ dependencies = [
 [[package]]
 name = "sentin8-crypto"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "aes-gcm",
  "base64 0.22.1",
@@ -4330,7 +4391,7 @@ dependencies = [
 [[package]]
 name = "sentin8-errors"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "anyhow",
  "axum",
@@ -4344,7 +4405,7 @@ dependencies = [
 [[package]]
 name = "sentin8-fapiclient"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -4368,7 +4429,7 @@ dependencies = [
 [[package]]
 name = "sentin8-idempotency"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "async-trait",
  "axum",
@@ -4383,7 +4444,7 @@ dependencies = [
 [[package]]
 name = "sentin8-jwt"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "base64 0.22.1",
  "serde",
@@ -4393,7 +4454,7 @@ dependencies = [
 [[package]]
 name = "sentin8-m2m"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -4413,7 +4474,7 @@ dependencies = [
 [[package]]
 name = "sentin8-membus"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "futures-util",
  "sentin8-config",
@@ -4430,13 +4491,16 @@ dependencies = [
 [[package]]
 name = "sentin8-middleware"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "axum",
  "chrono",
  "http 1.5.0",
  "hyper",
  "once_cell",
+ "opentelemetry",
+ "opentelemetry-otlp",
+ "opentelemetry_sdk",
  "parking_lot",
  "reqwest 0.12.28",
  "rustls",
@@ -4451,6 +4515,7 @@ dependencies = [
  "tower-http 0.7.1",
  "tracing",
  "tracing-futures",
+ "tracing-opentelemetry",
  "tracing-subscriber",
  "utoipa",
  "uuid",
@@ -4460,7 +4525,7 @@ dependencies = [
 [[package]]
 name = "sentin8-openapi"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "axum",
  "utoipa",
@@ -4469,7 +4534,7 @@ dependencies = [
 [[package]]
 name = "sentin8-outbox"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "anyhow",
  "sentin8-bus-client",
@@ -4486,7 +4551,7 @@ dependencies = [
 [[package]]
 name = "sentin8-registration"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "anyhow",
  "serde",
@@ -4495,9 +4560,9 @@ dependencies = [
 ]
 
 [[package]]
-name = "sentin8-rfw"
-version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+name = "sentin8-sdui"
+version = "1.0.1"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "serde",
  "serde_json",
@@ -4507,7 +4572,7 @@ dependencies = [
 [[package]]
 name = "sentin8-service-discovery"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "chrono",
  "futures-util",
@@ -4523,7 +4588,7 @@ dependencies = [
 [[package]]
 name = "sentin8-shell"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "anyhow",
  "axum",
@@ -4553,7 +4618,7 @@ dependencies = [
 [[package]]
 name = "sentin8-shield"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "anyhow",
  "arc-swap",
@@ -4584,7 +4649,7 @@ dependencies = [
 [[package]]
 name = "sentin8-tls"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "anyhow",
  "axum",
@@ -4625,7 +4690,7 @@ dependencies = [
 [[package]]
 name = "sentin8-tls-contracts"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "chrono",
  "sentin8-errors",
@@ -4637,7 +4702,7 @@ dependencies = [
 [[package]]
 name = "sentin8-workload-registry"
 version = "1.0.0"
-source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.0.0"
+source = "git+https://github.com/Sentin8/sentin8-sdk?tag=sdk-v1.1.5#2fa7c015a9d3cf3a27ac6475a8c2e8d4ca764817"
 dependencies = [
  "sentin8-config",
  "sentin8-middleware",
@@ -5786,6 +5851,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "tracing-opentelemetry"
+version = "0.33.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "adbc64cba7137545b8044cb1fe9814f7aacf3c6b5f9b45be8bb5db538befdb26"
+dependencies = [
+ "js-sys",
+ "opentelemetry",
+ "tracing",
+ "tracing-core",
+ "tracing-log",
+ "tracing-subscriber",
+ "web-time",
+]
+
+[[package]]
 name = "tracing-serde"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6157,6 +6237,16 @@ name = "web-sys"
 version = "0.3.106"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "88261b9deccee56594c11a3460c462c41f58d148598fe70ad77070126a68aba4"
+dependencies = [
+ "js-sys",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "web-time"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5a6580f308b1fad9207618087a65c04e7a10bc77e02c8e84e9b00dd4b12fa0bb"
 dependencies = [
  "js-sys",
  "wasm-bindgen",
