@@ -7,7 +7,7 @@
 #
 # Self-contained dev controls for THIS lib. Sources the root .env for
 # fleet env, guarantees the dev infra, and uses an ABSOLUTE
-# SENTIN8_CAPTAIN_BINARY_PREFIX (cwd-independent — RS §4.5.1-1).
+# Binary paths are enrollment-recorded (BINPATH-1: captain:binary:{service_type}).
 SHELL := /bin/bash
 CARGO ?= cargo
 GROUPNAME := bank8
