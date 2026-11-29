@@ -656,6 +656,7 @@ dependencies = [
  "bank8-branch-contracts",
  "bank8-ledger-contracts",
  "bank8-lending-contracts",
+ "bank8-money",
  "bank8-payments-contracts",
  "bank8-regulatory-contracts",
  "chrono",
@@ -711,6 +712,13 @@ dependencies = [
  "serde",
  "serde_json",
  "uuid",
+]
+
+[[package]]
+name = "bank8-money"
+version = "1.0.0"
+dependencies = [
+ "rust_decimal",
 ]
 
 [[package]]

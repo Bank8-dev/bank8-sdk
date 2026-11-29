@@ -52,6 +52,15 @@ pub mod branch {
     pub use sdk::{BranchClient, BranchClientBuilder, BranchError};
 }
 
+/// Exact allocation of a fixed money amount between weighted parties.
+///
+/// The one implementation for the whole vertical: dividends, syndication
+/// allocations and fee splits are the same problem, and a second copy is how one
+/// gets fixed and the other does not - with money as the failure mode.
+pub mod money {
+    pub use bank8_money::{allocate, allocate_amounts, AllocationError, Share};
+}
+
 /// Shared builder trait for all Sentin8 service clients.
 pub trait ClientBuilder: Sized {
     /// Set the service base URL (trailing slash is stripped).
