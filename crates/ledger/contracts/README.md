@@ -1,11 +1,10 @@
 # bank8-ledger-contracts
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../../../../LICENSE)
-[![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![Docs](https://img.shields.io/badge/docs/read-3aa757.svg)](https://bank8.dev/docs/sdk/facade)
 [![Website](https://img.shields.io/badge/website-bank8.dev-1a73e8.svg)](https://bank8.dev/docs/sdk)
 
 Wire types for the Bank8:Ledger HTTP API - the shared vocabulary between
-the ledger service, the `bank8` SDK client, and any Rust consumer of the
+the ledger service, the `bank8` SDK client, and any consumer of the
 ledger's public REST surface.
 
 ## 1. Summary
@@ -82,7 +81,7 @@ no behavior lives here.
 
 - Product, posting, and schedule wire types live in the SDK
   request/response structs today. Decision rule, not a TODO: the first
-  non-SDK Rust consumer that needs them triggers the graduation - until
+  non-SDK consumer that needs them triggers the graduation - until
   then the crate stays minimal and a duplicate vocabulary is the bigger
   risk.
 
