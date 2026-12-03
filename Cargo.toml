@@ -13,6 +13,7 @@ members = [
     "crates/accounting/contracts",
     "crates/lending/contracts",
     "crates/branch/contracts",
+    "crates/credit/contracts",
     "crates/money",
 ]
 
@@ -77,3 +78,4 @@ bank8-regulatory-contracts = { path = "crates/regulatory/contracts" }
 bank8-accounting-contracts = { path = "crates/accounting/contracts" }
 bank8-lending-contracts = { path = "crates/lending/contracts" }
 bank8-branch-contracts = { path = "crates/branch/contracts" }
+bank8-credit-contracts = { path = "crates/credit/contracts" }

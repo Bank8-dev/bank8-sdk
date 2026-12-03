@@ -654,6 +654,7 @@ dependencies = [
  "async-trait",
  "bank8-accounting-contracts",
  "bank8-branch-contracts",
+ "bank8-credit-contracts",
  "bank8-ledger-contracts",
  "bank8-lending-contracts",
  "bank8-money",
@@ -684,6 +685,17 @@ dependencies = [
 
 [[package]]
 name = "bank8-branch-contracts"
+version = "1.0.0"
+dependencies = [
+ "chrono",
+ "rust_decimal",
+ "serde",
+ "serde_json",
+ "uuid",
+]
+
+[[package]]
+name = "bank8-credit-contracts"
 version = "1.0.0"
 dependencies = [
  "chrono",

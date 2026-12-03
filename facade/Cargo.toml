@@ -27,6 +27,7 @@ bank8-regulatory-contracts.workspace = true
 bank8-accounting-contracts.workspace = true
 bank8-lending-contracts.workspace = true
 bank8-branch-contracts.workspace = true
+bank8-credit-contracts.workspace = true
 bank8-money = { path = "../crates/money" }
 
 [dev-dependencies]

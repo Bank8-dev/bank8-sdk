@@ -52,6 +52,17 @@ pub mod branch {
     pub use sdk::{BranchClient, BranchClientBuilder, BranchError};
 }
 
+/// Generic credit-line contract - the PUBLIC wire types a
+/// credit-decisioning service implements. bank8 publishes the interface,
+/// not the implementation: the certificate, the draw attribution and the
+/// sweep settings carry no policy, no pricing and no LTV arithmetic -
+/// the engine that computes a limit is the implementing service's
+/// product. A customer surface renders the certificate's plain-language
+/// rows as-is and never recomputes them.
+pub mod credit {
+    pub use bank8_credit_contracts as contracts;
+}
+
 /// Exact allocation of a fixed money amount between weighted parties.
 ///
 /// The one implementation for the whole vertical: dividends, syndication
