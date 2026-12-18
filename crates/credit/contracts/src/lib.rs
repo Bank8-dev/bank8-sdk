@@ -19,9 +19,8 @@
 //!   the transparency rows a customer must be able to read: what
 //!   collateral is counted, what is lendable against it, what is drawn,
 //!   what is available);
-//! - a **draw** (one purchase's funding attribution, with its
-//!   cost-to-date and the counterfactual cost of having paid cash
-//!   instead).
+//! - a **draw** (one purchase's funding attribution: the amount, when it
+//!   happened, and which tranche funded it).
 //!
 //! Three invariants are structural and must survive any change here:
 //!
@@ -31,8 +30,10 @@
 //!    certificate without re-deriving anything: the breakdown rows sum
 //!    to `available`, and `as_of` is the day the certificate is truth.
 //! 3. **Attribution is explainable.** Every draw names its funding
-//!    tranche and its cost rows, so a per-purchase view can always
-//!    answer "what did this cost me so far".
+//!    tranche, so a per-purchase view can always answer "which part of my
+//!    line funded this". A cost-to-date figure or a cash counterfactual
+//!    is not in the contract: the engine does not compute one, and the
+//!    contract carries only what a service serves.
 
 use rust_decimal::Decimal;
 use serde::{Deserialize, Serialize};
@@ -109,21 +110,6 @@ pub struct Certificate {
     pub rows: Vec<CertificateRow>,
 }
 
-/// One purchase's funding attribution: which tranche funded it and what
-/// it has cost so far.
-///
-/// The counterfactual is the transparency feature: what the same
-/// purchase would have cost had the customer paid cash (the spread +
-/// fees forgone), rendered next to the actual cost.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct DrawCostRow {
-    /// Machine key, e.g. `interest_accrued`, `fees`, `total`.
-    pub key: String,
-    /// What the customer reads.
-    pub label: String,
-    pub amount: Decimal,
-}
-
 /// A draw: one purchase (or cash advance) funded by the line.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Draw {
@@ -139,11 +125,6 @@ pub struct Draw {
     /// `heloc`. The engine's waterfall decides; the client renders the
     /// label as-is.
     pub tranche: String,
-    /// Cost-to-date rows (interest accrued, fees, total).
-    pub cost_rows: Vec<DrawCostRow>,
-    /// What the same purchase would have cost paid in cash - the
-    /// counterfactual a transparency view renders next to the actual.
-    pub cash_equivalent_cost: Decimal,
     /// The merchant name or description, when the instrument carried it.
     pub description: Option<String>,
 }
