@@ -16,7 +16,7 @@ other way: `sentin8` never references bank8 (§4.14).
 
 | Crate | Purpose |
 |---|---|
-| `facade` (package `bank8`) | The namespace facade - every leaf crate nests under its service module; `bank8::peer` composes a peer's tenant-scoped base URL from the environment identity (`https://{service}.{env_slug}.{org_domain}` - never the platform-plane `*.ops.sys.*` host, which the TLS layer resolves to the system environment) |
+| `facade` (package `bank8`) | The namespace facade - every leaf crate nests under its service module |
 | `crates/ledger/contracts` | Bank8:Ledger wire types - accounts, postings, statements |
 | `crates/payments/contracts` | Bank8:Payments wire types - instructions, batches, calendars |
 | `crates/regulatory/contracts` | Shared jurisdiction registry + report kinds (reporting/risk/compliance) |
