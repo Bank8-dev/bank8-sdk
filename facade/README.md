@@ -58,6 +58,19 @@ is attached.
 - `CORRELATION_ID_HEADER` / `generate_correlation_id()` - the
   cross-service tracing convention: callers may propagate a correlation
   id upstream; the client always injects one when absent.
+- `bank8::peer` - tenant-scoped peer addressing. `env_peer_base(service,
+  env_id, sys_workload)` returns the peer's TENANT base URL
+  (`https://{service}.{env_slug}.{org_domain}`) from the environment
+  identity the service's `-sys` workload reads through Sys's
+  tenant-snapshot API; `tenant_base_url`, `EnvIdentity` and
+  `peer_label` are the pure pieces. The platform-plane host
+  (`{label}.ops.sys.{domain}`) is never a tenant address: the TLS
+  context middleware resolves it to the SYSTEM environment and
+  overrides the caller's `x-sentin8-env-id` marker, so a tenant read
+  sent there answers from the wrong environment. The system environment
+  composes to that host naturally (`ops` within `sys.{domain}`), so the
+  helper is total; an unreadable identity yields `None` and the caller
+  refuses rather than addressing the wrong environment.
 
 ## 5. Rationale, Trade-offs, and Alternatives
 

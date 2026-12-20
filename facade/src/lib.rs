@@ -72,6 +72,15 @@ pub mod money {
     pub use bank8_money::{allocate, allocate_amounts, AllocationError, Share};
 }
 
+/// Tenant-scoped peer addressing for the vertical.
+///
+/// A peer reached on a tenant's data is addressed on the tenant's host
+/// (`https://{service}.{env_slug}.{org_domain}`), never the platform-plane
+/// host - the TLS context middleware resolves `{label}.ops.sys.{domain}` to
+/// the SYSTEM environment and overrides the caller's `x-sentin8-env-id`
+/// marker, so a tenant read sent there answers from the wrong environment.
+pub mod peer;
+
 /// Shared builder trait for all Sentin8 service clients.
 pub trait ClientBuilder: Sized {
     /// Set the service base URL (trailing slash is stripped).
