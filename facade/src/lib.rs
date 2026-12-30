@@ -72,6 +72,13 @@ pub mod money {
     pub use bank8_money::{allocate, allocate_amounts, AllocationError, Share};
 }
 
+/// Shared admin UI (SDUI) page definitions for the vertical.
+///
+/// The ReBAC and ABAC pages the platform SDK's `policy_page` does not supply
+/// live here so the eight services serve the same definition. See `sdui` for
+/// why those pages are read-only tables.
+pub mod sdui;
+
 /// Shared builder trait for all Sentin8 service clients.
 pub trait ClientBuilder: Sized {
     /// Set the service base URL (trailing slash is stripped).
