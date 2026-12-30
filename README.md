@@ -17,6 +17,7 @@ other way: `sentin8` never references bank8 (§4.14).
 | Crate | Purpose |
 |---|---|
 | `facade` (package `bank8`) | The namespace facade - every leaf crate nests under its service module |
+| `facade::sdui` (`bank8::sdui`) | The shared admin (SDUI) page definitions each service serves unchanged - the ReBAC `relations` page and the ABAC `attributes` page |
 | `crates/ledger/contracts` | Bank8:Ledger wire types - accounts, postings, statements |
 | `crates/payments/contracts` | Bank8:Payments wire types - instructions, batches, calendars |
 | `crates/regulatory/contracts` | Shared jurisdiction registry + report kinds (reporting/risk/compliance) |
