@@ -25,7 +25,7 @@
 //! single-segment `{id}/delete` POST alias. A row action that cannot resolve
 //! would fail on click, so the pages show the data without one.
 
-use sentin8::sdui::page::AdminPage;
+use sentin8::sdui::page::{AdminPage, AdminUiPage};
 use sentin8::sdui::widget::{SduiWidget, WidgetDataTable, WidgetDataTableColumn};
 
 /// One data-table column.
@@ -57,29 +57,33 @@ fn table(columns: Vec<WidgetDataTableColumn>, endpoint: &str) -> SduiWidget {
 }
 
 /// `relations` - the ReBAC relation tuples for this service's env.
-pub fn relations_page() -> AdminPage {
-    AdminPage::new("Relations (ReBAC)").widget(table(
-        vec![
-            col("subject_type", "Subject Type"),
-            col("subject_id", "Subject ID"),
-            col("relation", "Relation"),
-            col("object_type", "Object Type"),
-            col("object_id", "Object ID"),
-            col("origin", "Origin"),
-        ],
-        "/relations",
-    ))
+pub fn relations_page() -> AdminUiPage {
+    AdminPage::new("Relations (ReBAC)")
+        .widget(table(
+            vec![
+                col("subject_type", "Subject Type"),
+                col("subject_id", "Subject ID"),
+                col("relation", "Relation"),
+                col("object_type", "Object Type"),
+                col("object_id", "Object ID"),
+                col("origin", "Origin"),
+            ],
+            "/relations",
+        ))
+        .build()
 }
 
 /// `attributes` - the ABAC principal attributes for this service's env.
-pub fn attributes_page() -> AdminPage {
-    AdminPage::new("Principal Attributes (ABAC)").widget(table(
-        vec![
-            col("subject_id", "Subject ID"),
-            col("attr_key", "Attribute"),
-            col("attr_value", "Value"),
-            col("origin", "Origin"),
-        ],
-        "/attributes",
-    ))
+pub fn attributes_page() -> AdminUiPage {
+    AdminPage::new("Principal Attributes (ABAC)")
+        .widget(table(
+            vec![
+                col("subject_id", "Subject ID"),
+                col("attr_key", "Attribute"),
+                col("attr_value", "Value"),
+                col("origin", "Origin"),
+            ],
+            "/attributes",
+        ))
+        .build()
 }
